@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTR TEST PLATFORM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Главный заголовок -->
+        <h1 class="pulsing-glow">🚀 CTR TEST PLATFORM</h1>
+        
+        <!-- Карточка создания теста -->
+        <div class="glass-card create-test">
+            <div class="card-header">
+                <h3>🛠 CREATE NEW TEST</h3>
+                <div class="status-indicator"></div>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="testName" placeholder="Test identifier...">
+            </div>
+            
+            <div class="variant-inputs">
+                <div class="input-group">
+                    <label>VARIANT A</label>
+                    <input type="text" id="variantA" placeholder="Control version...">
+                </div>
+                
+                <div class="input-group">
+                    <label>VARIANT B</label>
+                    <input type="text" id="variantB" placeholder="Test version...">
+                </div>
+            </div>
+            
+            <button class="btn" onclick="createTest()">
+                <span class="btn-text">LAUNCH TEST</span>
+                <div class="loader" id="createLoader" style="display: none;"></div>
+            </button>
+        </div>
+
+        <!-- Карточка с кодом для внедрения (изначально скрыта) -->
+        <div id="testCodeCard" class="glass-card" style="display: none;">
+            <div class="card-header">
+                <h3>📋 IMPLEMENTATION CODE</h3>
+                <div class="status-indicator active"></div>
+            </div>
+            
+            <p class="instruction-text">Copy and paste this code to your website:</p>
+            
+            <div class="code-container">
+                <textarea id="embedCode" readonly></textarea>
+                <button class="btn secondary" onclick="copyCode()">
+                    <span class="btn-text">COPY CODE</span>
+                </button>
+            </div>
+            
+            <button class="btn" onclick="viewResults()">
+                <span class="btn-text">VIEW LIVE RESULTS</span>
+            </button>
+        </div>
+
+        <!-- Карточка результатов (изначально скрыта) -->
+        <div id="resultsCard" class="glass-card" style="display: none;">
+            <div class="card-header">
+                <h3>📊 TEST RESULTS</h3>
+                <div class="status-indicator collecting"></div>
+            </div>
+
+            <!-- Основная статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalImpressions">0</div>
+                    <div class="stat-label">TOTAL IMPRESSIONS</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="totalClicks">0</div>
+                    <div class="stat-label">TOTAL CLICKS</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="overallCTR">0%</div>
+                    <div class="stat-label">OVERALL CTR</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="confidence">-</div>
+                    <div class="stat-label">CONFIDENCE</div>
+                </div>
+            </div>
+
+            <!-- CTR по вариантам -->
+            <div class="ctr-comparison">
+                <h4>CTR BY VARIANT</h4>
+                <div class="chart-container">
+                    <div class="chart-bar variant-a" style="height: 0%; left: 25%;" data-value="0%">
+                        <div class="bar-label">A</div>
+                    </div>
+                    <div class="chart-bar variant-b" style="height: 0%; left: 75%;" data-value="0%">
+                        <div class="bar-label">B</div>
+                    </div>
+                </div>
+                
+                <div class="variant-stats">
+                    <div class="variant-stat">
+                        <span class="variant-name">VARIANT A</span>
+                        <span class="variant-ctr" id="ctrA">0%</span>
+                        <span class="variant-details" id="detailsA">0 clicks / 0 impressions</span>
+                    </div>
+                    
+                    <div class="variant-stat">
+                        <span class="variant-name">VARIANT B</span>
+                        <span class="variant-ctr" id="ctrB">0%</span>
+                        <span class="variant-details" id="detailsB">0 clicks / 0 impressions</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Детальная статистика -->
+            <div class="detailed-stats">
+                <h4>DETAILED METRICS</h4>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-name">Test Duration</span>
+                        <span class="metric-value" id="testDuration">0h 0m</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-name">Traffic Split</span>
+                        <span class="metric-value" id="trafficSplit">50/50</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-name">Improvement</span>
+                        <span class="metric-value" id="improvement">0%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-name">Recommended Action</span>
+                        <span class="metric-value" id="recommendation">Collecting data...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn secondary" onclick="resetTest()">
+                    <span class="btn-text">RESET TEST</span>
+                </button>
+                <button class="btn" onclick="exportData()">
+                    <span class="btn-text">EXPORT DATA</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Карточка быстрого старта -->
+        <div class="glass-card quick-start">
+            <div class="card-header">
+                <h3>⚡ QUICK START</h3>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h5>Create Test</h5>
+                        <p>Define your variants and launch the test</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h5>Implement Code</h5>
+                        <p>Add the generated code to your website</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h5>Analyze Results</h5>
+                        <p>Monitor CTR and make data-driven decisions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

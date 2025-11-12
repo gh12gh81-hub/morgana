@@ -1,0 +1,23 @@
+<!-- test-ctr.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CTR Test Page</title>
+</head>
+<body>
+    <h1>Тестируем CTR трекер</h1>
+    
+    <!-- Вставьте скопированный код сюда -->
+    <script src="tracker.js"></script>
+    <script>
+        new CTRTracker('ваш-test-id', {
+            variantA: 'Купить сейчас',
+            variantB: 'Заказать'
+        }).init();
+    </script>
+
+    <button>Купить сейчас</button>
+    <a href="#test">Заказать</a>
+    <div data-ctr-track>Специальное предложение</div>
+</body>
+</html>

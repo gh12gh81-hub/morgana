@@ -1,0 +1,102 @@
+# .gitignore для CTR тестера
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Файлы редакторов и IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Логи и временные файлы
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+
+# Файлы окружения (не загружайте секретные ключи!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Файлы зависимостей
+node_modules/
+jspm_packages/
+
+# Кэш
+.cache/
+.parcel-cache/
+
+# Сборки
+/dist/
+/build/
+/out/
+
+# Автогенерируемые файлы
+*.tgz
+*.tar.gz
+
+# Файлы пакетных менеджеров
+package-lock.json
+yarn.lock
+
+# Файлы операционных систем
+# Windows
+[Tt]humbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# macOS
+.AppleDouble
+.LSOverride
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Резервные копии
+*.backup
+*.bak
+*.old
+
+# Документация (если не нужна в репозитории)
+/docs/
+/help/
+
+# Тестовые файлы (если не хотите их коммитить)
+/test-pages/
+/local-test/
+
+# Файлы специфичные для проекта
+# Исключаем конфиги с чувствительными данными
+config.json
+secrets.js
+
+# Файлы Google Apps Script (если они есть локально)
+*.gs
+.clasp.json
+
+# Файлы для отладки
+/debug/
+/test-results/
+/node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+/.env
+/.env.local
+# Для Parcel, Webpack и др.
+.cache/
+dist/
+build/
+*.bundle.js
+*.map
